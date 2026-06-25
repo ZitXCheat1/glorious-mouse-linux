@@ -183,7 +183,9 @@ class GloriousMouse:
     def open(self) -> bool:
         p = self.detect()
         if not p: return False
-        self.dev = hid.Device(path=p)
+        d = hid.device()
+        d.open_path(p)
+        self.dev = d
         return True
 
     def close(self):
